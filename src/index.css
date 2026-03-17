@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap');
+
+@theme {
+  --color-gold-100: #F9F1D8;
+  --color-gold-200: #F0DEAA;
+  --color-gold-300: #E6CB7D;
+  --color-gold-400: #DDB850;
+  --color-gold-500: #D4A523;
+  --color-gold-600: #AA841C;
+  --color-gold-700: #806315;
+  --color-gold-800: #55420E;
+  --color-gold-900: #2B2107;
+
+  --color-black: #000000;
+  --color-black-900: #0a0a0a;
+  --color-black-800: #121212;
+  --color-black-700: #1a1a1a;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+
+  --background-image-hero-pattern: url('/hero-bg.svg');
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-black text-white font-sans antialiased overflow-x-hidden;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(212, 165, 35, 0.15), transparent 40%),
+    radial-gradient(circle at 0% 50%, rgba(212, 165, 35, 0.05), transparent 30%),
+    radial-gradient(circle at 100% 50%, rgba(212, 165, 35, 0.05), transparent 30%);
+}
+
+.text-gradient-gold {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-300 via-gold-500 to-gold-300;
+}
+
+.border-gradient-gold {
+  border-image: linear-gradient(to right, transparent, #D4A523, transparent) 1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-black-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gold-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gold-500;
+}
